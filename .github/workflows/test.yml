@@ -1,0 +1,44 @@
+name: test
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - run: npx --yes addons-linter@latest addon || true
+    - run: node --check addon/popup.js
+    - run: cd addon && zip -qr ../software-cost.xpi .
+    - uses: actions/upload-artifact@v4
+      with:
+        name: xpi
+        path: software-cost.xpi
+  real:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        thunderbird: [thunderbird-esr-latest-ssl, thunderbird-latest-ssl]
+    steps:
+    - uses: actions/checkout@v4
+    - run: sudo apt-get update -q && sudo apt-get install -yq xvfb xdotool imagemagick openbox libgtk-3-0t64 libdbus-glib-1-2
+    - run: curl -sL "https://download.mozilla.org/?product=${{ matrix.thunderbird }}&os=linux64&lang=en-US" -o tb.tar && mkdir tb && tar xf tb.tar -C tb --strip-components=1
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - run: pip install marionette_driver
+    - run: cd addon && zip -qr ../software-cost.xpi .
+    - run: |
+        Xvfb :9 -screen 0 1280x800x24 & sleep 2
+        export DISPLAY=:9
+        openbox & sleep 1
+        python tests/real.py "$PWD/tb/thunderbird" software-cost.xpi shots || (tail -40 shots/gecko.log; import -window root shots/end.png; exit 1)
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: shots-${{ matrix.thunderbird }}
+        path: shots
