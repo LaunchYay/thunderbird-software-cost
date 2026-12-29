@@ -36,7 +36,7 @@ jobs:
         Xvfb :9 -screen 0 1280x800x24 & sleep 2
         export DISPLAY=:9
         openbox & sleep 1
-        python tests/real.py "$PWD/tb/thunderbird" software-cost.xpi shots || (tail -40 shots/gecko.log; import -window root shots/end.png; exit 1)
+        python tests/real.py "$PWD/tb/thunderbird" software-cost.xpi shots 2>&1 | tee run.txt; test ${PIPESTATUS[0]} = 0 || (mv run.txt shots/; tail -40 shots/gecko.log; import -window root shots/end.png; exit 1)
     - uses: actions/upload-artifact@v4
       if: always()
       with:
