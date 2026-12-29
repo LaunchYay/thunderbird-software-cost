@@ -44,11 +44,10 @@ with m.using_context("chrome"):
         """, script_args=(str(here / f"{mail}.eml"),))
         time.sleep(5)
         shot(f"{mail}-0-mail")
-        print("windows:", m.execute_script("return [...Services.wm.getEnumerator(null)].map(w => w.document.documentElement.getAttribute('windowtype') + ' ' + w.location.href + ' ' + [...(w.document.getElementById('tabmail')?.tabInfo || [])].map(t => t.mode.name));"))
         there = m.execute_script("""
-            const w = Services.wm.getMostRecentWindow("mail:messageWindow");
-            const b = w.messageBrowser.contentDocument.getElementById(arguments[0]);
-            if (b) { w.focus(); b.click(); }
+            window.focus();
+            const b = document.getElementById("tabmail").currentAboutMessage.document.getElementById(arguments[0]);
+            if (b) b.click();
             return b ? b.label : null;
         """, script_args=(BUTTON,))
         print(mail, "button:", there)
@@ -62,7 +61,7 @@ with m.using_context("chrome"):
             time.sleep(5)
             shot(f"{mail}-2-answer")
         key("Escape")
-        m.execute_script('Services.wm.getMostRecentWindow("mail:messageWindow").close();')
+        m.execute_script('document.getElementById("tabmail").closeTab();')
         time.sleep(1)
 try:
     m.quit()
