@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "What this software costs",
+  "version": "1.0.0",
+  "description": "A mail about a renewal or a new price? Open it, press the button, and see what that maker asks today for a team of your size, with the page the price stands on.",
+  "homepage_url": "https://skiptherest.com/",
+  "author": "Skip The Rest",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "64": "icons/64.png",
+    "128": "icons/128.png"
+  },
+  "message_display_action": {
+    "default_title": "What does it cost?",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png"
+    }
+  },
+  "permissions": [
+    "messagesRead",
+    "storage"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "software-cost@skiptherest.com",
+      "strict_min_version": "128.0"
+    }
+  }
+}
