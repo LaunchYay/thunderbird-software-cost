@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        thunderbird: [thunderbird-esr-latest-ssl, thunderbird-latest-ssl]
+        thunderbird: [thunderbird-128.0esr-SSL, thunderbird-esr-latest-ssl, thunderbird-latest-ssl]
     steps:
     - uses: actions/checkout@v4
     - run: sudo apt-get update -q && sudo apt-get install -yq xvfb xdotool imagemagick openbox libgtk-3-0t64 libdbus-glib-1-2
