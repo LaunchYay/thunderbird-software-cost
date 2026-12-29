@@ -43,6 +43,8 @@ with m.using_context("chrome"):
             MailUtils.openEMLFile(window, file, Services.io.newFileURI(file));
         """, script_args=(str(here / f"{mail}.eml"),))
         time.sleep(5)
+        shot(f"{mail}-0-mail")
+        print("windows:", m.execute_script("return [...Services.wm.getEnumerator(null)].map(w => w.document.documentElement.getAttribute('windowtype') + ' ' + w.location.href + ' ' + [...(w.document.getElementById('tabmail')?.tabInfo || [])].map(t => t.mode.name));"))
         there = m.execute_script("""
             const w = Services.wm.getMostRecentWindow("mail:messageWindow");
             const b = w.messageBrowser.contentDocument.getElementById(arguments[0]);
