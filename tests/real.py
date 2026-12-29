@@ -30,6 +30,11 @@ def key(*keys):
     time.sleep(0.4)
 
 
+def click(x, y, times=1):
+    subprocess.run(["xdotool", "mousemove", str(x), str(y), "click", "--repeat", str(times), "1"], check=True)
+    time.sleep(0.4)
+
+
 BUTTON = "software-cost_skiptherest_com-messageDisplayAction-toolbarbutton"
 with m.using_context("chrome"):
     print("Thunderbird", m.session_capabilities["browserVersion"])
@@ -55,9 +60,9 @@ with m.using_context("chrome"):
         time.sleep(3)
         shot(f"{mail}-1-open")
         if mail == "renewal":
-            key("ctrl+a")
+            click(930, 265, 3)
             key("7")
-            key("Return")
+            click(1097, 265)
             time.sleep(5)
             shot(f"{mail}-2-answer")
         key("Escape")
